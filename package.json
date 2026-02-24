@@ -1,0 +1,19 @@
+{
+  "name": "google-sheets-swap-cells",
+  "version": "1.0.0",
+  "description": "Google Sheets add-on to swap cells, rows, and columns",
+  "scripts": {
+    "test": "mocha 'tests/**/*.test.js'",
+    "lint": "eslint src/",
+    "push": "clasp push",
+    "pull": "clasp pull",
+    "deploy": "clasp deploy"
+  },
+  "devDependencies": {
+    "@google/clasp": "^2.4.2",
+    "chai": "^4.3.10",
+    "eslint": "^8.57.0",
+    "eslint-plugin-googleappsscript": "^1.0.1",
+    "mocha": "^10.3.0"
+  }
+}
