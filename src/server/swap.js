@@ -91,9 +91,9 @@ function swapCells() {
     return { error: 'Select exactly 2 cells. You selected ' + cells.length + '.' };
   }
 
-  var temp = cells[0].getValue();
-  cells[0].setValue(cells[1].getValue());
-  cells[1].setValue(temp);
+  var temp = cells[0].getValues();
+  cells[0].setValues(cells[1].getValues());
+  cells[1].setValues(temp);
 
   return { success: 'Cells swapped.' };
 }
@@ -169,7 +169,7 @@ function swapColumns() {
   colA.setValues(colB.getValues());
   colB.setValues(temp);
 
-  return { success: 'Columns swapped.' };
+  return { success: 'Columns ' + uniqueCols[0] + ' and ' + uniqueCols[1] + ' swapped.' };
 }
 
 // Export pure helpers for Node.js unit testing.

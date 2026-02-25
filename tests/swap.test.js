@@ -71,3 +71,15 @@ describe('getUniqueColumns', function() {
     assert.deepEqual(getUniqueColumns(ranges), [2, 8]);
   });
 });
+
+describe('getUniqueRows with empty input', function() {
+  it('returns an empty array when given no ranges', function() {
+    assert.deepEqual(getUniqueRows([]), []);
+  });
+});
+
+describe('getUniqueColumns with empty input', function() {
+  it('returns an empty array when given no ranges', function() {
+    assert.deepEqual(getUniqueColumns([]), []);
+  });
+});

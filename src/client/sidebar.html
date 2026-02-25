@@ -71,7 +71,7 @@
 
   <button class="btn" onclick="run('swapCells')">&#8596; Swap Cells</button>
   <button class="btn" onclick="run('swapRows')">&#8597; Swap Rows</button>
-  <button class="btn" onclick="run('swapColumns')">&#8596; Swap Columns</button>
+  <button class="btn" onclick="run('swapColumns')">&#8597; Swap Columns</button>
 
   <div id="status" class="status"></div>
 
@@ -79,19 +79,28 @@
     /**
      * Calls a server-side swap function and updates the status div
      * with the success or error message returned.
+     * Buttons are disabled while the request is in flight to prevent
+     * concurrent swap executions from rapid or double clicks.
      *
      * @param {string} action - Name of the server function to call (e.g. 'swapCells')
      */
     function run(action) {
       var status = document.getElementById('status');
+      var buttons = document.querySelectorAll('.btn');
 
-      // Reset status while waiting
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].disabled = true;
+      }
+
       status.className = 'status';
       status.textContent = 'Working\u2026';
       status.style.display = 'block';
 
       google.script.run
         .withSuccessHandler(function(result) {
+          for (var i = 0; i < buttons.length; i++) {
+            buttons[i].disabled = false;
+          }
           if (result.error) {
             status.className = 'status error';
             status.textContent = result.error;
@@ -101,6 +110,9 @@
           }
         })
         .withFailureHandler(function(err) {
+          for (var i = 0; i < buttons.length; i++) {
+            buttons[i].disabled = false;
+          }
           status.className = 'status error';
           status.textContent = 'Unexpected error: ' + err.message;
         })
